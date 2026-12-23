@@ -1,0 +1,11 @@
+{
+  "property_code": "GAD52",
+  "project_id": "aptli-507315",
+  "dataset": "gold",
+  "host": "localhost",
+  "port": 5432,
+  "database": "Aptli-Test",
+  "month_start": "2026-09-01",
+  "month_end": "2026-09-30",
+  "res_ids": []
+}

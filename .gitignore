@@ -1,0 +1,37 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# Confidential Credentials
+credentials.json
+*credentials*.json
+*service-account*.json
+*.pem
+*.key
+input.json
+
+# Company Data
+exports/
+output.json
+
+# Archive Files
+*.zip
+*.rar
+
+# Log Files
+*.log
+
+# IDE Configuration
+.vscode/
+.idea/

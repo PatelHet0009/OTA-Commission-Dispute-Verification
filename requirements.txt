@@ -1,0 +1,2 @@
+git+https://github.com/QuantumDatalytica-LLC/quantum-core-engine.git@v3.0.1
+google-cloud-bigquery

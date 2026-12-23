@@ -1,0 +1,39 @@
+{
+  "name": "OTADisputeReview",
+  "version": "1.0.0",
+  "title": "OTA Dispute Review",
+  "author": "APTLI",
+  "license": "",
+  "short_description": "Reviews targeted OTA disputes and resolves accepted rows.",
+  "long_description": "Fetches disputes for properties GAD52 and SGFNO with dispute_status DISPUTED or HOTEL_STAFF from the configured Postgres database, then matches OTA reservation IDs to invoice detail rows. Reservations with a nonzero commission total are rejected; zero commission or no matching detail rows are accepted. Accepted disputes are updated in place by primary key with dispute_status RESOLVED.",
+  "specification": {
+    "input": "Postgres connection settings and BigQuery project and dataset settings are read from default.json. Credentials must be supplied separately through the deployment environment or credential files.",
+    "output": "Per-reservation review decisions, accepted/rejected counts, and in-place resolution of accepted dispute rows."
+  },
+  "infrastructure": {
+    "os": "Linux",
+    "storage": "512Mi",
+    "memory": "512Mi",
+    "cpu": "1",
+    "cloud": ""
+  },
+  "parameters": [],
+  "faq": [
+    {
+      "question": "Which disputes are processed?",
+      "answer": "Only rows in public.disputes with property_code GAD52 or SGFNO and dispute_status DISPUTED or HOTEL_STAFF."
+    },
+    {
+      "question": "How are invoice details matched?",
+      "answer": "The action ota_res_id is matched to invoice_details.book_number for the same property_code."
+    },
+    {
+      "question": "How are decisions made?",
+      "answer": "A nonzero sum of commission_amount is REJECTED. A zero sum or no matching invoice detail rows is ACCEPTED."
+    },
+    {
+      "question": "What happens to accepted disputes?",
+      "answer": "The existing public.disputes row is updated by its primary key with dispute_status RESOLVED; no new row is inserted."
+    }
+  ]
+}
